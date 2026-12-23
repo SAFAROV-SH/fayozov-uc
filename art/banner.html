@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- Fayozov UC bannerlari (sinov logo). ?v=start|uc|services. Render: node ../../konkurs/art/shot.mjs "$PWD/banner.html?v=start" ../img/start.jpg 1280 720 2 1280 720 -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../konkurs/art/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1280px;height:720px;overflow:hidden}
+body{font-family:'Manrope',sans-serif;color:#fff;position:relative;background:radial-gradient(45% 60% at 78% 50%,rgba(255,190,60,.35),transparent 70%),radial-gradient(40% 60% at 0% 0%,rgba(255,140,0,.18),transparent 70%),linear-gradient(135deg,#0d0d10 0%,#1a1408 55%,#0b0b0d 100%)}
+.grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,214,107,.08) 1px,transparent 1.3px);background-size:24px 24px;mask:linear-gradient(90deg,#000,transparent 70%)}
+.left{position:absolute;left:80px;top:78px;width:640px}
+.logo{display:flex;align-items:center;gap:18px}
+.logo .m{width:86px;height:86px;border-radius:24px;background:linear-gradient(145deg,#ffd35a,#f59e0b 60%,#b45309);display:grid;place-items:center;font-family:'Unbounded';font-weight:900;font-size:34px;color:#1a1005;box-shadow:0 16px 40px -12px rgba(245,158,11,.8),inset 0 -4px 0 rgba(120,60,0,.35)}
+.logo b{font-family:'Unbounded';font-weight:900;font-size:40px;letter-spacing:-.02em}.logo span{display:block;font-size:19px;font-weight:700;opacity:.65;margin-top:2px}
+.tag{display:inline-block;margin-top:46px;padding:10px 20px;border-radius:999px;background:rgba(255,211,90,.12);border:1px solid rgba(255,211,90,.45);color:#ffd35a;font-weight:800;font-size:19px;letter-spacing:.08em;text-transform:uppercase}
+h1{font-family:'Unbounded';font-weight:900;font-size:68px;line-height:1.02;letter-spacing:-.03em;margin-top:22px;text-transform:uppercase}
+h1 em{font-style:normal;background:linear-gradient(180deg,#fff3c4,#ffd35a 45%,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:22px;font-size:24px;font-weight:600;opacity:.8;line-height:1.4}
+.chips{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.chips div{padding:12px 18px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-weight:800;font-size:19px}
+.art{position:absolute;right:40px;top:50%;transform:translateY(-50%);width:520px;height:560px}
+.art img{position:absolute;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.pubg{width:150px;right:20px;top:0;border-radius:30px}
+.ring{position:absolute;border-radius:50%;border:2px solid rgba(255,211,90,.12);right:-60px;top:50%;transform:translateY(-50%)}
+.svc{position:absolute;right:70px;top:120px;width:470px;display:grid;gap:14px}
+.svc div{display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,211,90,.25);font-weight:800;font-size:26px}
+.svc i{font-style:normal;font-size:30px}
+</style></head><body><div class="grain"></div>
+<div class="ring" style="width:760px;height:760px"></div><div class="ring" style="width:560px;height:560px;right:40px"></div>
+<div class="left">
+  <div class="logo"><div class="m">FU</div><div><b>Fayozov UC</b><span>@FayozovUc_Bot</span></div></div>
+  <div class="tag" id="tag"></div><h1 id="h"></h1><div class="sub" id="sub"></div><div class="chips" id="chips"></div>
+</div>
+<div class="art" id="art"></div><div class="svc" id="svc" style="display:none"></div>
+<script>
+var v=new URLSearchParams(location.search).get('v')||'start',$=function(i){return document.getElementById(i)};
+var V={start:{tag:'PUBG Mobile',h:'UC va <em>xizmatlar</em>',sub:"UC — ID orqali avtomatik, bir necha daqiqada.<br>Prime Plus, Korea UC va boshqalar — admin orqali.",chips:['⚡ Avtomatik','🆔 Faqat ID','💳 Karta bilan']},
+ uc:{tag:'Avtomatik',h:'PUBG <em>UC</em>',sub:"Paketni tanlang, o'yinchi ID'ni yuboring —<br>UC hisobingizga o'zi tushadi.",chips:['60 UC — 13 000','660 UC — 118 000','1800 UC — 300 000']},
+ services:{tag:'Admin orqali',h:"Boshqa <em>xizmatlar</em>",sub:"Buyurtmangizni admin qo'lda bajaradi.",chips:[]}};
+var c=V[v];$('tag').textContent=c.tag;$('h').innerHTML=c.h;$('sub').innerHTML=c.sub;$('chips').innerHTML=c.chips.map(function(x){return '<div>'+x+'</div>'}).join('');
+if(v==='services'){$('art').style.display='none';$('svc').style.display='grid';$('svc').innerHTML=[['🇰🇷','Korea UC'],['👑','Prime Plus'],['📈','Growth Pack'],['🔥','Populyarnost'],['🏰','10 Lvl Clan']].map(function(x){return '<div><i>'+x[0]+'</i>'+x[1]+'</div>'}).join('')}
+else{$('art').innerHTML='<img class="pubg" src="pubg.webp">'+[[6,40,150,330],[5,250,250,260],[3,10,360,230],[4,260,40,200]].map(function(x){return '<img src="uc'+x[0]+'.webp" style="left:'+x[1]+'px;top:'+x[2]+'px;width:'+x[3]+'px">'}).join('')}
+</script></body></html>

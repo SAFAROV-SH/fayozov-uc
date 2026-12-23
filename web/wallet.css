@@ -1,0 +1,18 @@
+.wallet-card { position: relative; overflow: hidden; border-radius: 22px; padding: 20px; color: #fff; background: linear-gradient(135deg, #0a84ff 0%, #5856d6 60%, #af52de 100%); box-shadow: 0 14px 34px rgba(88, 86, 214, .3); }
+.wallet-card::after { content: ''; position: absolute; width: 220px; height: 220px; right: -80px; top: -110px; border-radius: 50%; background: rgba(255, 255, 255, .14); pointer-events: none; }
+.wallet-card .l { font-size: 14px; opacity: .85; }
+.wallet-card .v { font-size: 34px; font-weight: 700; letter-spacing: -.5px; margin: 2px 0 16px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.wallet-card .v small { font-size: 17px; font-weight: 600; opacity: .85; }
+.wallet-card .btn { height: 44px; background: rgba(255, 255, 255, .24); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: .5px solid rgba(255, 255, 255, .4); position: relative; z-index: 1; }
+.wallet-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: relative; z-index: 1; }
+.wallet-btns .btn { padding: 0 10px; white-space: nowrap; }
+.pending-inv { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 12px; padding: 12px 16px; border-radius: 16px; background: rgba(255, 149, 0, .12); text-align: left; }
+.pending-inv .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px rgba(255, 149, 0, .2); animation: blink 1.4s infinite; }
+.pending-inv .t { font-weight: 600; }
+.pending-inv .s { font-size: 13px; color: var(--muted); }
+.pending-inv .go { color: var(--orange); font-weight: 600; font-size: 15px; }
+@keyframes blink { 50% { opacity: .35; } }
+/* Bonus balans (kafolatli vazifa mukofotlari) */
+.wallet-bonus { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: -8px 0 14px; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, .16); font-size: 14px; }
+.wallet-bonus b { font-variant-numeric: tabular-nums; }
+.wallet-bonus small { flex-basis: 100%; font-size: 12px; opacity: .8; }

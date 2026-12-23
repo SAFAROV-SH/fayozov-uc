@@ -1,0 +1,22 @@
+/* PUBG UC: paketlar 2 tadan karta (ilova kartochkalari uslubida, tungi rejimga ergashadi) */
+.uc-sub { font-size: 14px; }
+.uc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.uc-card {
+  position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 10px 10px 12px; border-radius: 20px; background: var(--card); cursor: pointer; transition: transform .15s var(--ease);
+}
+.uc-card:active { transform: scale(.97); }
+.uc-card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(80% 55% at 50% 0%, rgba(255, 176, 32, .22), transparent 72%); }
+.uc-art { width: 92px; height: 92px; display: grid; place-items: center; }
+.uc-art img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(160, 110, 0, .3)); }
+.uc-amt { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+.uc-amt span { font-size: 13px; font-weight: 700; color: #e09400; }
+.uc-price { font-size: 13px; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.uc-btn { height: 38px; margin-top: 8px; border-radius: 12px; font-size: 14px; background: linear-gradient(135deg, #ffcc4d, #ff9f0a); color: #3a2200; }
+
+/* Xarid oynasi sarlavhasi */
+.uc-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.uc-head img { width: 72px; height: 72px; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(160, 110, 0, .3)); }
+.uc-head-t { font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
+.uc-head-p { font-size: 15px; color: var(--muted); font-weight: 600; }

@@ -1,0 +1,17 @@
+.buy-head { display: flex; align-items: center; gap: 12px; padding: 4px 4px 16px; }
+.buy-head .t { font-size: 22px; font-weight: 700; }
+.recipient { display: flex; align-items: center; gap: 10px; margin: -6px 0 14px; padding: 9px 12px; border-radius: 12px; background: rgba(52, 199, 89, .1); font-size: 15px; animation: fade .2s; }
+.recipient.err { background: rgba(255, 59, 48, .1); color: var(--red); font-size: 14px; }
+.recipient.wait { background: var(--card); }
+.recipient .ok { color: var(--green); font-weight: 700; }
+.plans { display: grid; gap: 8px; }
+.plan { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-radius: 14px; background: var(--card); text-align: left; position: relative; box-shadow: 0 0 0 2px transparent inset; transition: box-shadow .15s; }
+.plan .radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--dim); flex-shrink: 0; transition: border .15s; }
+.plan.on { box-shadow: 0 0 0 2px var(--purple) inset; }
+.plan.on .radio { border: 7px solid var(--purple); }
+.plan .m { font-weight: 600; font-size: 16px; }
+.plan .pm { font-size: 13px; color: var(--muted); }
+.plan .pr { margin-left: auto; font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
+.plan .tag { position: absolute; top: -8px; right: 14px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 7px; color: #fff; background: var(--purple); }
+/* Stars: chegirma (200+ ta) — yashil */
+.summary .line b.disc { color: var(--green); }

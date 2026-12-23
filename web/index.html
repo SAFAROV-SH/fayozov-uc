@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Fayozov UC — PUBG Mobile UC va xizmatlar</title>
+<meta name="description" content="PUBG Mobile UC — ID orqali avtomatik. Korea UC, Prime Plus, Growth Pack, Populyarnost, 10 Lvl Clan.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>/* Tungi rejim: GiftOl'dagidek — tanlov localStorage'da, bo'lmasa tizim sozlamasi */
+(function () { var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.dataset.theme = t; })();</script>
+<!-- Dizayn GiftOl ilovasidan (base/buy/pubg/sheets/wallet.css — miniapp/src/styles nusxasi); ikonkalar — Font Awesome Free 6.7.2 (lokal, fa/) -->
+<link rel="stylesheet" href="fa/css/fontawesome.min.css"><link rel="stylesheet" href="fa/css/solid.min.css"><link rel="stylesheet" href="fa/css/brands.min.css">
+<link rel="stylesheet" href="base.css?v=2"><link rel="stylesheet" href="buy.css?v=2"><link rel="stylesheet" href="pubg.css?v=2">
+<link rel="stylesheet" href="sheets.css?v=2"><link rel="stylesheet" href="wallet.css?v=2"><link rel="stylesheet" href="fz.css?v=8">
+</head>
+<body>
+<div id="view">
+  <header class="hdr" id="hdr">
+    <button class="pill glass back" id="backBtn" hidden aria-label="Orqaga"><i class="fa-solid fa-chevron-left"></i></button>
+    <div class="avatar" id="ava"><img src="img/logo.svg" alt=""></div>
+    <div class="grow"><div class="hello" id="hello">PUBG Mobile</div><div class="name ellip" id="uname">Fayozov UC</div></div>
+    <button class="pill glass" id="theme" aria-label="Tungi rejim"><i class="fa-solid fa-moon"></i></button>
+    <button class="pill glass" id="balBtn" hidden><span id="bal">0 so'm</span><span class="plus"><i class="fa-solid fa-plus"></i></span></button>
+  </header>
+
+  <section class="page gate" id="p-login" hidden>
+    <img class="gate-art" src="img/uc/6.webp" alt="">
+    <div class="large">Fayozov UC</div>
+    <p class="sub">PUBG Mobile UC — o'yinchi ID orqali avtomatik.<br>Korea UC, Prime Plus va boshqalar — admin orqali.</p>
+    <!-- 2026-12-01: GiftOl'dagidek — Telegram Login Widget (fayozov.uz, BotFather /setdomain) + bot orqali kirish -->
+    <div class="tg-widget" id="tgWidget" hidden></div>
+    <a class="btn tg-btn" id="loginBtn" href="https://t.me/FayozovUc_Bot?start=login" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i>Telegram orqali kirish</a>
+    <ol class="lg-steps">
+      <li><i>1</i><span>Tugmani bosing — <b id="loginBot">@FayozovUc_Bot</b> ochiladi</span></li>
+      <li><i>2</i><span>Botda <b>Start</b> ni bosing</span></li>
+      <li><i>3</i><span>«Saytni ochish» tugmasini bosing — tayyor</span></li>
+    </ol>
+  </section>
+
+  <!-- Bosh menyu: 4 ta tezkor kartochka, avtomatik xizmatlar (PUBG UC + bo'sh joy), admin orqali xizmatlar -->
+  <section class="page" id="p-home" hidden>
+    <!-- Balans banneri (2026-11-30, egasi namunasi): brend + ID, joriy balans, To'ldirish, buyurtmalar soni va holat chipi -->
+    <div class="bal-card">
+      <div class="bc-top"><div class="bc-brand"><img src="img/logo.svg" alt=""><span>Fayozov <b>UC</b></span></div><span class="bc-id">ID · <span id="bcId">—</span></span></div>
+      <div class="bc-mid"><div class="grow"><div class="bc-l">Joriy balans</div><div class="bc-v" id="bcBal">0 <small>so'm</small></div></div>
+        <button class="bc-btn" data-go="top"><i class="fa-solid fa-plus"></i>To'ldirish</button></div>
+      <div class="bc-foot"><button class="bc-chip" data-go="ord"><i class="fa-solid fa-bag-shopping"></i>Buyurtmalar: <b id="bcOrd">0 ta</b></button>
+        <button class="bc-chip warm" id="bcSide" data-go="hist"><i class="fa-solid fa-clock-rotate-left"></i>Tarix</button></div>
+    </div>
+    <div class="quick">
+      <button class="qa" data-go="top"><span class="qi gold"><i class="fa-solid fa-plus"></i></span><span>To'ldirish</span></button>
+      <button class="qa" data-go="ord"><span class="qi blue"><i class="fa-solid fa-bag-shopping"></i></span><span>Buyurtmalarim</span></button>
+      <button class="qa" data-go="bal"><span class="qi purple"><i class="fa-solid fa-wallet"></i></span><span>Hisobim</span></button>
+      <button class="qa" data-go="hist"><span class="qi green"><i class="fa-solid fa-clock-rotate-left"></i></span><span>Tarix</span></button>
+    </div>
+
+    <div class="sect">Avtomatik xizmatlar</div>
+    <div class="svc-grid">
+      <button class="svc-card auto" data-go="uc">
+        <span class="tag"><i class="fa-solid fa-bolt"></i> Avto</span>
+        <span class="art"><img src="img/uc/5.webp" alt=""></span>
+        <span class="t">PUBG UC</span><span class="s">O'yinchi ID orqali</span>
+      </button>
+      <!-- 2-o'rin keyinchalik qo'shiladigan avtomatik xizmat uchun -->
+    </div>
+
+    <div class="sect">Admin orqali</div>
+    <div class="svc-grid" id="svcs"><div class="skeleton" style="height:132px"></div><div class="skeleton" style="height:132px;margin:0"></div></div>
+  </section>
+
+  <section class="page" id="p-uc" hidden>
+    <div class="buy-head"><img class="pic" src="img/uc/4.webp" width="52" height="52" alt=""><div><div class="t">PUBG Mobile UC</div><div class="sub uc-sub">O'yinchi ID orqali · avtomatik, bir necha daqiqada</div></div></div>
+    <div class="uc-grid" id="packs"><div class="skeleton" style="height:190px"></div><div class="skeleton" style="height:190px;margin:0"></div></div>
+  </section>
+
+  <section class="page" id="p-bal" hidden>
+    <div class="wallet-card"><div class="l">Balansingiz</div><div class="v" id="bal2">0 <small>so'm</small></div>
+      <div class="wallet-btns"><button class="btn" id="topOpen"><i class="fa-solid fa-plus"></i> To'ldirish</button><button class="btn" id="histOpen"><i class="fa-solid fa-clock-rotate-left"></i> Tarix</button></div></div>
+    <button class="pending-inv" id="pend" hidden><span class="dot"></span><span class="grow"><span class="t" id="pendT"></span><br><span class="s">Admin tekshirgach balansga tushadi</span></span></button>
+    <div class="sect">Oxirgi to'ldirishlar</div>
+    <div class="group" id="tops"></div>
+    <div class="group mt2"><button class="cell" id="logout"><span class="oi out"><i class="fa-solid fa-right-from-bracket"></i></span><span class="grow"><span class="t">Chiqish</span></span></button></div>
+  </section>
+
+  <section class="page" id="p-ord" hidden>
+    <div class="large">Buyurtmalar</div>
+    <div class="sect">Oxirgi 30 ta</div>
+    <div class="group" id="orders"></div>
+  </section>
+
+  <section class="page" id="p-hist" hidden>
+    <div class="large">Tarix</div>
+    <div class="sect">Balans harakatlari</div>
+    <div class="group" id="hist"></div>
+  </section>
+</div>
+
+<nav class="tabbar glass" id="tabs" hidden>
+  <button class="tab active" data-p="home"><i class="fa-solid fa-house"></i><span>Bosh menyu</span></button>
+  <button class="tab" data-p="bal"><i class="fa-solid fa-wallet"></i><span>Hisobim</span></button>
+  <button class="tab" data-p="ord"><i class="fa-solid fa-receipt"></i><span>Buyurtmalar</span></button>
+</nav>
+<div id="toast"></div>
+<script src="app.js?v=4"></script>
+</body>
+</html>
